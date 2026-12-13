@@ -1,5 +1,6 @@
 import { db } from "@/db";
 import { studioProjects } from "@/db/schema";
+import { ensureStudio } from "@/lib/studio-db";
 import { validateAndMigrateProjectJson } from "@/studio/validation";
 import { desc, eq } from "drizzle-orm";
 
@@ -7,6 +8,7 @@ export const dynamic = "force-dynamic";
 
 export async function GET() {
   try {
+    await ensureStudio();
     const rows = await db
       .select()
       .from(studioProjects)

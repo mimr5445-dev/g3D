@@ -1,5 +1,6 @@
 import { db } from "@/db";
 import { studioProjects } from "@/db/schema";
+import { ensureStudio } from "@/lib/studio-db";
 import { eq } from "drizzle-orm";
 
 export const dynamic = "force-dynamic";
@@ -30,6 +31,7 @@ export async function DELETE(
   context: { params: Promise<{ id: string }> }
 ) {
   try {
+    await ensureStudio();
     const { id } = await context.params;
     await db.delete(studioProjects).where(eq(studioProjects.id, id));
     return Response.json({ ok: true });

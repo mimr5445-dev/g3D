@@ -1,6 +1,8 @@
 import {
   boolean,
+  doublePrecision,
   integer,
+  jsonb,
   pgTable,
   serial,
   text,
@@ -49,6 +51,29 @@ export const studioScripts = pgTable("studio_scripts", {
   id: serial("id").primaryKey(),
   title: text("title").notNull(),
   script: text("script").notNull(),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+});
+
+export const studioProjects = pgTable("studio_projects", {
+  id: text("id").primaryKey(),
+  name: text("name").notNull(),
+  description: text("description").notNull(),
+  studioMode: text("studio_mode").notNull(),
+  schemaVersion: integer("schema_version").notNull(),
+  duration: doublePrecision("duration").notNull(),
+  fps: integer("fps").notNull(),
+  aspectRatio: text("aspect_ratio").notNull(),
+  resolution: text("resolution").notNull(),
+  projectData: jsonb("project_data").notNull(),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+});
+
+export const studioPresets = pgTable("studio_presets", {
+  id: text("id").primaryKey(),
+  name: text("name").notNull(),
+  presetType: text("preset_type").notNull(),
+  config: jsonb("config").notNull(),
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
 });
 
