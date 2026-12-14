@@ -16,6 +16,7 @@ import {
   FolderOpen,
   Layers3,
   LoaderCircle,
+  Mountain,
   Pencil,
   Save,
   Smartphone,
@@ -285,6 +286,11 @@ export default function Workstation() {
           <span>{name}</span>
         </button>
       ))}
+      {/* the 3D stage is a destination of its own, not a button tucked into the header */}
+      <a className="nav-stage" href="/game">
+        <Mountain size={mobile ? 19 : 16} />
+        <span>الرحلة</span>
+      </a>
     </nav>
   );
   return (
@@ -308,8 +314,9 @@ export default function Workstation() {
           </button>
           {tabs(false)}
           <div className="header-end">
-            <a href="/game" className="android-toggle">
-              <span>الرحلة</span>
+            <a href="/game" className="stage-cta">
+              <Mountain size={15} />
+              <span>الرحلة 3D</span>
             </a>
             <a href="/motion" className="android-toggle">
               <span>استوديو الحركة 3D</span>

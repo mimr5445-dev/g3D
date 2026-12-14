@@ -1,3 +1,42 @@
+/* The stage is the newest surface in the app, so it gets the one primary button in the header
+   instead of a grey pill the same colour as the utilities beside it. */
+.workstation .stage-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 7px;
+  border: 1px solid #d98a5f;
+  background: linear-gradient(180deg, #e9a077, #d3764a);
+  color: #1b1512;
+  font-size: 11.5px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: 0 1px 0 #0006, inset 0 1px 0 #ffffff59;
+}
+.workstation .stage-cta:hover {
+  background: linear-gradient(180deg, #f2ae86, #dd8355);
+}
+.workstation .stage-cta svg {
+  color: #2a1a12;
+}
+.workstation .nav-stage {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 11px;
+  border-radius: 7px;
+  border: 1px solid #6a4534;
+  background: #2c211c;
+  color: #f0b389;
+  font-size: 12px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.workstation .nav-stage:hover {
+  background: #3a2a22;
+}
 .workstation .android-toggle {
   display: inline-flex;
   align-items: center;
@@ -80,8 +119,13 @@
   .workstation .android-toggle span {
     display: none;
   }
-  .workstation .android-toggle {
+.workstation .android-toggle {
     padding: 6px;
+  }
+  /* narrow header: the stage keeps its label, the utilities lose theirs */
+  .workstation .stage-cta {
+    padding: 6px 9px;
+    font-size: 11px;
   }
   .header-end {
     gap: 9px;
@@ -95,7 +139,7 @@
   .workstation .android-toggle span {
     display: inline;
   }
-  .workstation .android-toggle {
+.workstation .android-toggle {
     font-size: 10px;
     padding: 4px 6px;
   }
