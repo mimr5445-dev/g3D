@@ -1,0 +1,49 @@
+{
+  "id": "traveller",
+  "name": "المسافر",
+  "en": "Traveller",
+  "source": "New Project.gltf",
+  "generator": "Prisma3D Pro",
+  "file": "traveller.glb",
+  "bytes": 1366528,
+  "triangles": 7554,
+  "vertices": 15106,
+  "bones": 31,
+  "heightMeters": 1.751,
+  "clips": [
+    {
+      "name": "march-in-place",
+      "seconds": 2.7,
+      "loop": true
+    },
+    {
+      "name": "march-travel",
+      "seconds": 3.7,
+      "loop": false
+    },
+    {
+      "name": "idle",
+      "seconds": 7.967,
+      "loop": true
+    }
+  ],
+  "measured": {
+    "stridePeriodSeconds": 2.733,
+    "bakedTravelMeters": -16.85,
+    "bakedTravelSpeed": -4.55
+  },
+  "repairs": [
+    "حُذفت عقدة ضوء المحرر \"Directional\"",
+    "أُعيد تمركز المجسّم: x -0.0041 · z -16.9141 · الأرض y=0.0312",
+    "أُضيف COLOR_0: ملابس مشتقة من أوزان العظام (لا خرائط في الأصل)",
+    "أُسقط TEXCOORD_0: كل الإحداثيات (0,0) — لا يوجد أطلس يُقرأ",
+    "جذر الهيكل \"Human\" نُقل مرة واحدة إلى (-0.004، -0.031، -16.914)",
+    "لم تُعدّل مصفوفات التثبيت: الإزاحة في الرؤوس فقط، فيبقى الهيكل وحده مصدر الحركة",
+    "طول الدورة المقاس من الإشارة نفسها: 2.733s",
+    "المقاطع: march-in-place · march-travel · idle"
+  ],
+  "gaps": [
+    "لا يوجد وجه أو شعر في الأصل: الرأس كرة ناعمة مع عظمتَي head/top",
+    "أُعيد بناء الوجه والشعر هندسياً في src/game/dress.ts، مثبتاً على عظم الرأس"
+  ]
+}

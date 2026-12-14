@@ -1,0 +1,312 @@
+.game-shell {
+  --ink: #f3ece0;
+  --muted: #a9a292;
+  --gold: #e9b96e;
+  --panel: rgba(10, 13, 22, 0.72);
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  background: #080a12;
+  color: var(--ink);
+  font: 400 14px/1.6 "IBM Plex Sans Arabic", system-ui, sans-serif;
+}
+.game-shell * {
+  box-sizing: border-box;
+}
+.game-view {
+  position: relative;
+  flex: 1;
+  min-height: 58svh;
+  overflow: hidden;
+  background: #0b1020;
+}
+/* absolute, not height:100%: the view is a flex item with `min-height`, so a percentage
+   height would not resolve on narrow screens and the canvas collapsed to its buffer size. */
+.game-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: manipulation;
+}
+.game-top {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px 14px;
+  background: linear-gradient(180deg, rgba(6, 8, 14, 0.75), rgba(6, 8, 14, 0));
+  pointer-events: none;
+}
+.game-top > * {
+  pointer-events: auto;
+}
+.game-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 0 12px;
+  border: 1px solid rgba(233, 185, 110, 0.35);
+  border-radius: 999px;
+  background: rgba(8, 10, 18, 0.6);
+  color: var(--gold);
+  font-size: 12px;
+  text-decoration: none;
+  backdrop-filter: blur(6px);
+}
+.game-badges {
+  display: flex;
+  gap: 6px;
+}
+.game-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(8, 10, 18, 0.55);
+  color: #cfc8b8;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+.game-badge.ok {
+  border-color: rgba(120, 220, 170, 0.4);
+  color: #9fe8c4;
+}
+.game-badge.bad {
+  border-color: rgba(240, 120, 120, 0.5);
+  color: #f0a0a0;
+}
+.game-hud {
+  position: absolute;
+  inset-inline-start: 16px;
+  bottom: 96px;
+  pointer-events: none;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8);
+}
+.game-title {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+.game-sub {
+  margin: 2px 0 0;
+  font-size: 11px;
+  color: #d9cfbc;
+  opacity: 0.85;
+}
+.game-dock {
+  position: absolute;
+  inset-inline: 12px;
+  bottom: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.game-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--gold);
+  color: #181206;
+  font: inherit;
+  font-weight: 700;
+  box-shadow: 0 10px 30px rgba(233, 185, 110, 0.35);
+  cursor: pointer;
+  transition: transform 0.12s ease;
+}
+.game-primary.on {
+  background: #f6e6c6;
+}
+.game-primary:active {
+  transform: scale(0.96);
+}
+.game-segment {
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(8, 10, 18, 0.6);
+  backdrop-filter: blur(6px);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.game-segment button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 34px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #cfc8b8;
+  font: inherit;
+  font-size: 11px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.game-segment button.on {
+  background: rgba(233, 185, 110, 0.92);
+  color: #181206;
+}
+.game-stages {
+  position: absolute;
+  inset-inline: 12px;
+  bottom: 8px;
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.game-stages button {
+  flex: 0 0 auto;
+  min-height: 30px;
+  padding: 0 12px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  background: rgba(8, 10, 18, 0.5);
+  color: #bdb6a8;
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+.game-stages button.on {
+  border-color: rgba(233, 185, 110, 0.6);
+  color: var(--gold);
+  background: rgba(233, 185, 110, 0.14);
+}
+.game-readout {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  background: linear-gradient(180deg, rgba(12, 15, 24, 0.98), rgba(8, 10, 18, 1));
+  padding: 12px 16px 18px;
+}
+.game-readout header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--gold);
+}
+.game-readout h2 {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.game-readout header button {
+  margin-inline-start: auto;
+  min-height: 30px;
+  padding: 0 10px;
+  border: 1px solid rgba(233, 185, 110, 0.35);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--gold);
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+.game-readout dl {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin: 10px 0 0;
+}
+.game-readout dl > div {
+  padding: 8px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.03);
+}
+.game-readout dt {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 10px;
+  color: var(--muted);
+}
+.game-readout dd {
+  margin: 2px 0 0;
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.game-note {
+  margin: 10px 0 0;
+  font-size: 11px;
+  line-height: 1.75;
+  color: #9d968a;
+}
+.game-audit {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border: 1px solid rgba(233, 185, 110, 0.22);
+  border-radius: 12px;
+  background: rgba(233, 185, 110, 0.05);
+  font-size: 11px;
+  line-height: 1.8;
+  color: #bdb5a5;
+}
+.game-audit ul {
+  margin: 6px 0;
+  padding-inline-start: 18px;
+}
+.game-audit code {
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 10px;
+  color: var(--gold);
+}
+.game-audit-measured {
+  color: #d8ccb4;
+}
+.game-audit-gaps-label {
+  margin-top: 10px;
+  color: var(--gold);
+}
+.game-audit-gaps li {
+  color: #e2b98f;
+}
+.game-fatal {
+  display: grid;
+  place-items: center;
+  gap: 8px;
+  min-height: 100svh;
+  padding: 24px;
+  background: #080a12;
+  color: #e9dfd0;
+  text-align: center;
+}
+.game-fatal-hint {
+  color: #8f877a;
+  font-size: 12px;
+}
+@media (min-width: 900px) {
+  .game-shell {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 340px;
+    grid-template-rows: 100svh;
+  }
+  .game-view {
+    min-height: 100svh;
+  }
+  .game-readout {
+    border-top: 0;
+    border-inline-start: 1px solid rgba(255, 255, 255, 0.08);
+    overflow-y: auto;
+  }
+  .game-readout dl {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

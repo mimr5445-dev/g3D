@@ -308,6 +308,9 @@ export default function Workstation() {
           </button>
           {tabs(false)}
           <div className="header-end">
+            <a href="/game" className="android-toggle">
+              <span>الرحلة</span>
+            </a>
             <a href="/motion" className="android-toggle">
               <span>استوديو الحركة 3D</span>
             </a>

@@ -1,6 +1,8 @@
 node_modules/
 .next/
 .rakan-qa/
+# local test-browser payload (chromium + al2023 libs), not source
+.cache/
 .env
 .env.*
 !.env.example
